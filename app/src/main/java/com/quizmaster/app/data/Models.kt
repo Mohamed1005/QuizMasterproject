@@ -1,0 +1,28 @@
+package com.quizmaster.app.data
+
+import kotlinx.serialization.Serializable
+
+@Serializable data class UserDto(val id: Long, val name: String, val email: String, val role: String)
+@Serializable data class UpdateProfileRequest(val name: String)
+@Serializable data class SessionDto(val token: String, val user: UserDto)
+@Serializable data class AuthRequest(val name: String = "", val email: String, val password: String, val role: String = "STUDENT")
+@Serializable data class CourseDto(val id: Long, val title: String, val joinCode: String, val instructorName: String)
+@Serializable data class CreateCourseRequest(val title: String)
+@Serializable data class JoinCourseRequest(val joinCode: String)
+@Serializable data class QuizDto(val id: Long, val courseId: Long, val title: String, val timeLimitMinutes: Int, val questionCount: Int, val startsAt: String? = null, val endsAt: String? = null)
+@Serializable data class CreateQuizRequest(val courseId: Long, val title: String, val timeLimitMinutes: Int, val startsAt: String? = null, val endsAt: String? = null)
+@Serializable data class UpdateQuizRequest(val title: String, val timeLimitMinutes: Int, val startsAt: String? = null, val endsAt: String? = null)
+@Serializable data class OptionDto(val id: Long, val text: String, val isCorrect: Boolean = false)
+@Serializable data class QuestionDto(val id: Long, val prompt: String, val type: String, val options: List<OptionDto>)
+@Serializable data class QuizSessionDto(val attemptId: Long, val quizId: Long, val title: String, val deadline: String, val questions: List<QuestionDto>)
+@Serializable data class CreateQuestionRequest(val prompt: String, val type: String = "MCQ", val options: List<String>, val correctIndex: Int)
+@Serializable data class AnswerRequest(val questionId: Long, val optionId: Long)
+@Serializable data class SubmitDto(val attemptId: Long)
+@Serializable data class AttemptSummaryDto(val attemptId: Long, val quizTitle: String, val score: Int, val total: Int, val submittedAt: String)
+@Serializable data class ResultDto(val attemptId: Long, val quizTitle: String, val score: Int, val total: Int, val percentage: Double, val answers: List<ReviewDto>)
+@Serializable data class ReviewDto(val prompt: String, val chosen: String?, val correct: String, val isCorrect: Boolean)
+@Serializable data class LeaderboardDto(val rank: Int, val studentName: String, val score: Int, val total: Int)
+@Serializable data class QuestionStatDto(val prompt: String, val correctRate: Double)
+@Serializable data class AnalyticsDto(val average: Double, val highest: Int, val lowest: Int, val attempts: Int, val correctRate: Double, val questions: List<QuestionStatDto> = emptyList())
+@Serializable data class AdminOverviewDto(val users: Int, val students: Int, val instructors: Int, val courses: Int, val quizzes: Int, val attempts: Int)
+@Serializable data class MessageDto(val message: String)
