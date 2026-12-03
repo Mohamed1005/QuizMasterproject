@@ -46,7 +46,7 @@ Quiz body: `{"courseId":1,"title":"Kotlin Basics","timeLimitMinutes":20,"startsA
 | GET | `/attempts/mine` | Student | Submitted result history |
 | GET | `/quizzes/{id}/leaderboard` | Enrolled Student or course Instructor | Scores ranked by score, earlier submission, then name |
 
-## Analytics, testing, and documentation — Member 5
+## Analytics, CSV, and Admin overview — Member 4 (absorbs part of original Member 5 module)
 
 | Method | Path | Access | Purpose |
 | --- | --- | --- | --- |

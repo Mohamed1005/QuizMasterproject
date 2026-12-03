@@ -1,6 +1,6 @@
 # Member 3 — Quiz Engine (Student Side)
 
-Own the active student attempt end to end: available quizzes, start/resume attempt, shuffled questions, answer selection, question navigation, countdown, local Room progress, and submit dialog/timeout submission.
+Own the active student attempt end to end: available quizzes, start/resume attempt, shuffled questions, answer selection, question navigation, countdown, local Room progress, and submit dialog/timeout submission. Absorb Member 5's test report responsibility by collecting test evidence from Members 2 and 4 and documenting integrated scenarios.
 
 ## Screens and UI responsibilities
 
@@ -22,11 +22,17 @@ Own the active student attempt end to end: available quizzes, start/resume attem
 - Own attempt creation/resume and answer persistence functions; coordinate the shared database file with Member 4, who owns grading/results.
 - Own local cache definitions/access in `app/src/main/java/com/quizmaster/app/data/LocalDatabase.kt` and `Repository.kt`.
 
+## Testing responsibility (from original Member 5)
+
+- Own `Member 3/Verification Notes.md` as the combined test report. Collect each member's actual module test outcomes; do not mark unchecked scenarios as passed.
+- Check integrated registration/course/quiz/student-attempt/result/analytics paths where the environment permits, and record device, API/database setup, date, steps, and observed result.
+
 ## Files to study
 
 - `QuizScreens.kt` (`QuizTakeScreen`), take routes in `AppNavigation.kt`, attempt methods in `QuizViewModel.kt`.
 - `LocalDatabase.kt`, `Repository.kt`, attempt/session models in `Models.kt`, attempt endpoints in `QuizApi.kt`.
 - Start/answer/submit route code in `Application.kt`, attempt creation/answer persistence in `Database.kt`, attempt tables in `schema.sql`, and `backend/API.md`.
+- Combined verification report: `Member 3/Verification Notes.md`.
 - Labs: Lab 2–3 (lists, loops, functions/lambdas), Lab 4 (data classes/classes), Lab 5 (Compose state and selection controls), Lab 6 (coroutines, Flow, delay and loading/error states), Lab 7 (Material 3).
 
 ## Explain and check
