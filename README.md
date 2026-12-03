@@ -7,7 +7,21 @@ QuizMaster is a mobile quiz and exam app for students, instructors, and administ
 - `app/` — Android application, Compose screens, navigation, ViewModel, Retrofit client, Room cache, and DataStore session.
 - `backend/` — Ktor REST API and PostgreSQL schema.
 - `backend/schema.sql` and `backend/ERD.md` — relational schema and ERD.
-- `Member 1/`, `Member 2/`, `Member 3/` — module ownership and study guides. Member 3 absorbs the responsibilities of members 4 and 5.
+- `Member 1/` through `Member 5/` — separate end-to-end ownership, exact files, APIs, tables, and study guides matching the project sheet.
+
+## Team division (five members)
+
+Each member owns the UI, API, and database work for one module as listed in their folder. Read the matching `README.md` and `UI Checklist.md` before editing.
+
+| Member | Module | Folder |
+| --- | --- | --- |
+| 1 | Authentication & Enrollment; team leader and integration | `Member 1/` |
+| 2 | Quiz & Question Bank | `Member 2/` |
+| 3 | Student Quiz Engine | `Member 3/` |
+| 4 | Grading, Results & Leaderboard | `Member 4/` |
+| 5 | Analytics, Testing & Documentation | `Member 5/` |
+
+The implementation has shared source files. In particular, `Database.kt`, `Application.kt`, `QuizViewModel.kt`, `QuizApi.kt`, `Models.kt`, and `AppNavigation.kt` contain multiple members' modules. Ownership is by feature functions/routes/DTOs, not by exclusive ownership of the whole file; coordinate edits and merge through Member 1. Member 5 also owns the Admin overview because it is required by the actor list but not a separate row in the team division.
 
 ## Features
 

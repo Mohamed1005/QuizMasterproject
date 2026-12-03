@@ -1,19 +1,25 @@
 package com.quizmaster.app.ui
 
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.unit.dp
+import com.quizmaster.app.R
 import com.quizmaster.app.data.CourseDto
+import androidx.compose.foundation.layout.Box
 
 @Composable
 fun LoginScreen(busy: Boolean, onLogin: (String, String, String?) -> Unit, onRegister: () -> Unit) {
@@ -26,9 +32,12 @@ fun LoginScreen(busy: Boolean, onLogin: (String, String, String?) -> Unit, onReg
         OutlinedTextField(email, { email = it }, label = { Text("Email") }, singleLine = true, modifier = Modifier.fillMaxWidth())
         OutlinedTextField(password, { password = it }, label = { Text("Password") }, visualTransformation = PasswordVisualTransformation(), singleLine = true, modifier = Modifier.fillMaxWidth())
         Button(onClick = { onLogin(email.trim(), password, null) }, enabled = !busy && email.isNotBlank() && password.isNotBlank(), modifier = Modifier.fillMaxWidth().height(52.dp)) { Text(if (busy) "Signing in…" else "Sign in") }
-        TextButton(onClick = onRegister, modifier = Modifier.align(Alignment.CenterHorizontally)) { Text("New to QuizMaster? Create an account") }
+        TextButton(onClick = onRegister, modifier = Modifier.align(Alignment.CenterHorizontally)) {
+            Column(horizontalAlignment = Alignment.CenterHorizontally) {
+            Text("New to QuizMaster?")
+            Text("Create an account")}
         if (busy) LinearProgressIndicator(Modifier.fillMaxWidth())
-    }
+    }}
 }
 
 @Composable
@@ -135,13 +144,21 @@ fun ProfileScreen(name: String, role: String, onSave: (String) -> Unit, onSignOu
 
 @Composable
 fun FormColumn(content: @Composable ColumnScope.() -> Unit) {
-    Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(horizontal = 24.dp).imePadding(), verticalArrangement = Arrangement.spacedBy(16.dp), horizontalAlignment = Alignment.Start, content = content)
+    Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(horizontal = 24.dp).imePadding(), verticalArrangement = Arrangement.spacedBy(16.dp), horizontalAlignment = Alignment.CenterHorizontally, content = content)
 }
 
 @Composable
 fun BrandMark() {
-    Surface(color = MaterialTheme.colorScheme.primary, shape = RoundedCornerShape(18.dp)) {
-        Text("Q", modifier = Modifier.padding(horizontal = 18.dp, vertical = 10.dp), color = MaterialTheme.colorScheme.onPrimary, style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold)
+    Box(
+        modifier = Modifier.fillMaxWidth(),
+        contentAlignment = Alignment.Center
+    ) {
+        Image(
+            painter = painterResource(id = R.drawable.logo),
+            contentDescription = "Logo",
+            modifier = Modifier.size(90.dp)
+                .clip(CircleShape)
+        )
     }
 }
 

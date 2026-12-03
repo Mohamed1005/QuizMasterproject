@@ -30,18 +30,30 @@ Register body: `{"name":"Mona Ali","email":"mona@example.com","password":"at-lea
 
 Quiz body: `{"courseId":1,"title":"Kotlin Basics","timeLimitMinutes":20,"startsAt":null,"endsAt":null}`. Optional dates use ISO-8601 UTC. Question body: `{"prompt":"Which keyword is read-only?","type":"MCQ","options":["var","val","when","for"],"correctIndex":1}`. Use `TRUE_FALSE` with exactly two options for a true/false question.
 
-## Quiz engine, results, leaderboard, analytics — Member 3 (includes Members 4 and 5)
+## Quiz engine — Member 3
 
 | Method | Path | Access | Purpose |
 | --- | --- | --- | --- |
 | GET | `/quizzes/{id}/start` | Enrolled Student | Start or resume the single permitted attempt; returns shuffled questions and deadline |
 | POST | `/attempts/{id}/answers` | Attempt owner | Save one answer as `{"questionId":1,"optionId":2}` |
 | POST | `/attempts/{id}/submit` | Attempt owner | Submit and grade the attempt |
+
+## Grading, results, and leaderboard — Member 4
+
+| Method | Path | Access | Purpose |
+| --- | --- | --- | --- |
 | GET | `/attempts/{id}/result` | Attempt owner or course Instructor | Score and correct-versus-chosen review |
 | GET | `/attempts/mine` | Student | Submitted result history |
 | GET | `/quizzes/{id}/leaderboard` | Enrolled Student or course Instructor | Scores ranked by score, earlier submission, then name |
+
+## Analytics, testing, and documentation — Member 5
+
+| Method | Path | Access | Purpose |
+| --- | --- | --- | --- |
 | GET | `/quizzes/{id}/analytics` | Instructor | Average, high/low score, correct rate, per-question rates |
 | GET | `/quizzes/{id}/analytics/csv` | Instructor | CSV download of submitted attempts |
 | GET | `/admin/overview` | Admin | Count users, students, instructors, courses, quizzes, and attempts |
 
 Errors use a JSON `{"message":"..."}` body and an HTTP 4xx/5xx status. The API does not return correct-option flags in a student quiz session.
+
+Ownership is by module routes, not by the whole `Application.kt` or `Database.kt` file. Coordinate shared-file edits and integrate via Member 1.
